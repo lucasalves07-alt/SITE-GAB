@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gabriella 💖</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 100px;
+      background-color: #ffe6f0;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #d63384;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      font-size: 18px;
+      margin: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    #sim {
+      background-color: #28a745;
+      color: white;
+    }
+
+    #nao {
+      background-color: #dc3545;
+      color: white;
+      position: absolute;
+    }
+
+    #mensagem {
+      font-size: 24px;
+      color: #d63384;
+      margin-top: 30px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Gabriella, quer namorar comigo? 💖</h1>
+
+  <button id="sim" class="btn">Sim</button>
+  <button id="nao" class="btn">Não</button>
+
+  <div id="mensagem">Parabéns, resposta correta! 🎉❤️</div>
+
+  <script>
+    const btnNao = document.getElementById("nao");
+    const btnSim = document.getElementById("sim");
+    const mensagem = document.getElementById("mensagem");
+
+    function moverBotao() {
+      const largura = window.innerWidth - btnNao.offsetWidth;
+      const altura = window.innerHeight - btnNao.offsetHeight;
+
+      const x = Math.random() * largura;
+      const y = Math.random() * altura;
+
+      btnNao.style.left = x + "px";
+      btnNao.style.top = y + "px";
+    }
+
+    // Funciona no PC
+    btnNao.addEventListener("mouseover", moverBotao);
+
+    // Funciona no celular
+    btnNao.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moverBotao();
+    });
+
+    // Clique (backup geral)
+    btnNao.addEventListener("click", moverBotao);
+
+    btnSim.addEventListener("click", () => {
+      mensagem.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
